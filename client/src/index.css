@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans;
+    overscroll-behavior-y: none;
+  }
+
+  .dark body {
+    @apply bg-gray-950 text-gray-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold
+           px-6 py-3 rounded-2xl shadow-lg hover:shadow-violet-300/50
+           active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-violet-600 text-violet-600 font-semibold
+           px-6 py-3 rounded-2xl hover:bg-violet-50
+           active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  .card {
+    @apply bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-2xl border border-gray-200 dark:border-gray-700
+           bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100
+           placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500
+           focus:border-transparent transition-all duration-200;
+  }
+
+  .avatar-ring {
+    @apply ring-2 ring-violet-500 ring-offset-2;
+  }
+
+  .story-ring {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f9a8d4 100%);
+    padding: 2px;
+    border-radius: 50%;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-600 to-pink-500 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl;
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center gap-1 flex-1 py-2
+           text-gray-400 dark:text-gray-500 transition-colors duration-200;
+  }
+
+  .bottom-nav-item.active {
+    @apply text-violet-600 dark:text-violet-400;
+  }
+
+  .post-action-btn {
+    @apply flex items-center gap-1.5 text-gray-500 dark:text-gray-400
+           hover:text-violet-600 dark:hover:text-violet-400 transition-colors
+           cursor-pointer select-none;
+  }
+
+  .post-action-btn.liked {
+    @apply text-red-500;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .pb-nav {
+    padding-bottom: 5rem;
+  }
+}
+
+/* Story progress bar animation */
+@keyframes story-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.story-progress-active {
+  animation: story-progress linear forwards;
+}
+
+/* Gradient backgrounds for text posts */
+.text-post-bg-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.text-post-bg-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.text-post-bg-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.text-post-bg-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.text-post-bg-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+.text-post-bg-6 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+
+/* Notification dot pulse */
+@keyframes notif-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.notif-pulse {
+  animation: notif-pulse 2s infinite;
+}
